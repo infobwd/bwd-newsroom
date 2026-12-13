@@ -19,7 +19,9 @@ for(const issue of catalog.issues){
  assert(message.includes(issue.title_th));
  assert(message.includes(issue.excerpt_th));
  assert(message.includes(issue.id+'.html'));
- assert(message.includes('พฤศจิกายน 2569'));
+ const [year,month,day]=issue.date.split('-').map(Number);
+ const months=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+ assert(message.includes('วันที่ '+day+' '+months[month-1]+' '+(year+543)), 'LINE share date must match the issue date in Thai Buddhist calendar');
  const line=kit.lineTextUrl(issue,site);
  assert(line.startsWith('https://line.me/R/share?text='));
  assert.equal(decodeURIComponent(line.split('?text=')[1]),message);
